@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.identixia.facelx.demo" version="1.3.0" xmlns="http://www.w3.org/ns/widgets">
+  <name>Face LX Demo</name>
+  <content src="index.html"/>
+  <access origin="*"/>
+  <plugin name="identixia-facesdk-cordova" spec="https://github.com/identixia-IDV/facesdk-ionic-cordova.git#v1.3.0-beta.3"/>
+</widget>

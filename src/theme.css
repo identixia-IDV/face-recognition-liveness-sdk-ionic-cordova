@@ -1,0 +1,11 @@
+
+:root {
+  --ix-page: #E6E9EF;
+  --ix-surface: #F7F8FA;
+  --ix-text: #141A22;
+  --ix-muted: #5A6573;
+  --ix-stroke: #C5CCD8;
+  --ix-accent: #0F766E;
+}
+ion-content { --background: var(--ix-page); }
+.card { background: var(--ix-surface); border: 1px solid var(--ix-stroke); border-radius: 12px; padding: 16px; margin: 12px; }
