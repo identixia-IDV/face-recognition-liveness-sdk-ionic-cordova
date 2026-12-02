@@ -9,7 +9,7 @@ export default function Overview() {
       <IonContent>
         <div className="card">
           <h2>Overview</h2>
-          <p>Face LX 1.3.0 demo — Identixia</p>
+          <p>Face SDK 1.3.0 demo — Identixia</p>
           {sdk.status && (
             <p>Status: {String(sdk.status.describe ?? sdk.status.status ?? '—')}</p>
           )}

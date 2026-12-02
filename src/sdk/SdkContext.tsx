@@ -30,7 +30,7 @@ export function SdkProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const onReady = () => {
       (async () => {
-        const key = localStorage.getItem('face_lx_license') || '';
+        const key = localStorage.getItem('face_sdk_license') || '';
         await IdentixiaFaceSdk.initialize(key);
         await refresh();
       })();

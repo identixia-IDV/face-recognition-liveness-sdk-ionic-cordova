@@ -1,32 +1,47 @@
 {
-  "name": "face-lx-demo",
+  "name": "face-sdk-demo-cordova",
   "version": "1.3.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
-    "sync": "npm run build && npx cap sync"
+    "build": "vite build",
+    "prepare:www": "npm run build",
+    "android": "npm run prepare:www && cordova run android",
+    "ios": "npm run prepare:www && cordova run ios --device",
+    "platform:add": "cordova platform add android && cordova platform add ios"
   },
   "dependencies": {
-    "@capacitor/android": "^6.2.0",
-    "@capacitor/camera": "^6.1.0",
-    "@capacitor/core": "^6.2.0",
-    "@capacitor/ios": "^6.2.0",
     "@ionic/react": "^8.4.1",
     "@ionic/react-router": "^8.4.1",
+    "history": "^4.10.1",
     "ionicons": "^7.4.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^5.3.4",
-    "identixia-facesdk-cordova": "github:identixia-IDV/facesdk-ionic-cordova#v1.3.0-beta.3"
+    "react-router": "^5.3.4",
+    "react-router-dom": "^5.3.4"
   },
   "devDependencies": {
-    "@capacitor/cli": "^6.2.0",
+    "@types/history": "^4.7.11",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
+    "@types/react-router": "^5.1.20",
+    "@types/react-router-dom": "^5.3.3",
     "@vitejs/plugin-react": "^4.3.4",
+    "cordova": "^12.0.0",
+    "cordova-android": "^13.0.0",
+    "cordova-ios": "^7.1.1",
+    "identixia-facesdk-cordova": "github:identixia-IDV/facesdk-ionic-cordova#v1.3.0-beta.4",
     "typescript": "~5.4.5",
     "vite": "^5.4.11"
+  },
+  "cordova": {
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "plugins": {
+      "identixia-facesdk-cordova": {}
+    }
   }
 }

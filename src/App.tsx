@@ -29,7 +29,8 @@ export default function App() {
               <IonTabButton tab="identify" href="/identify"><IonIcon icon={scanOutline}/><IonLabel>Identify</IonLabel></IonTabButton>
               <IonTabButton tab="lab" href="/lab"><IonIcon icon={flaskOutline}/><IonLabel>Lab</IonLabel></IonTabButton>
               <IonTabButton tab="settings" href="/settings"><IonIcon icon={settingsOutline}/><IonLabel>Settings</IonLabel></IonTabButton>
-            </IonTabs>
+            </IonTabBar>
+          </IonTabs>
         </IonReactHashRouter>
       </SdkProvider>
     </IonApp>

@@ -5,7 +5,7 @@ import IdentixiaFaceSdk from 'identixia-facesdk-cordova';
 
 export default function Settings() {
   const sdk = useSdk();
-  const [key, setKey] = useState(localStorage.getItem('face_lx_license') || '');
+  const [key, setKey] = useState(localStorage.getItem('face_sdk_license') || '');
 
   return (
     <IonPage>
@@ -20,7 +20,7 @@ export default function Settings() {
           <IonButton
             expand="block"
             onClick={async () => {
-              localStorage.setItem('face_lx_license', key);
+              localStorage.setItem('face_sdk_license', key);
               await IdentixiaFaceSdk.initialize(key);
               await sdk.refresh();
             }}
