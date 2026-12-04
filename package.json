@@ -31,7 +31,7 @@
     "cordova": "^12.0.0",
     "cordova-android": "^13.0.0",
     "cordova-ios": "^7.1.1",
-    "identixia-facesdk-cordova": "github:identixia-IDV/facesdk-ionic-cordova#v1.3.0-beta.7",
+    "identixia-facesdk-cordova": "github:identixia-IDV/facesdk-ionic-cordova#v1.3.0-beta.9",
     "typescript": "~5.4.5",
     "vite": "^5.4.11"
   },

@@ -3,7 +3,7 @@
 Published Cordova plugin:
 
 ```json
-"identixia-facesdk-cordova": "github:identixia-IDV/facesdk-ionic-cordova#v1.3.0-beta.7"
+"identixia-facesdk-cordova": "github:identixia-IDV/facesdk-ionic-cordova#v1.3.0-beta.9"
 ```
 
 `platforms/` is generated locally (gitignored).
