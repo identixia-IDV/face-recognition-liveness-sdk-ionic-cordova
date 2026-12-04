@@ -1,20 +1,20 @@
 # Face SDK Ionic Cordova demo (Android + iOS only)
 
-Cordova + Ionic React UI. Uses the published Cordova plugin (no Capacitor, no desktop targets).
+Published Cordova plugin:
 
 ```json
-"identixia-facesdk-cordova": "github:identixia-IDV/facesdk-ionic-cordova#v1.3.0-beta.4"
+"identixia-facesdk-cordova": "github:identixia-IDV/facesdk-ionic-cordova#v1.3.0-beta.7"
 ```
 
-`config.xml` installs the same git tag. Platforms are generated locally under `platforms/` (gitignored).
+`platforms/` is generated locally (gitignored).
 
 ## Prerequisites
 
 | Platform | Requirements |
 | --- | --- |
-| Both | Node 18+, Cordova CLI (`npx cordova` via devDependency) |
-| Android | Android SDK, `minSdk 24`, `gpr.user` / `gpr.key` for Maven |
-| iOS | macOS + Xcode 15+, **physical arm64**, iOS 15+ |
+| Both | Node 18+, Cordova (devDependency) |
+| Android | Android SDK, **Gradle 8.4+** (wrapper or Android Studio), `minSdk 24`, `gpr.user` / `gpr.key` |
+| iOS | **macOS** + Xcode 15+, **physical arm64**, iOS 15+ |
 
 ### GitHub Packages (Android)
 
@@ -26,48 +26,44 @@ gpr.key=ghp_…   # read:packages
 
 ### License
 
-Paste a key in **Settings** (stored in `localStorage`), or email the machine code to [contact@identixia.com](mailto:contact@identixia.com).
+Uses the same ids and evaluation keys as the native demos:
+
+- Android package: `com.identixia.facefullsdk`
+- iOS bundle id: `com.identixia.facefullsdk.app`
+
+Keys are in `src/data/demoLicense.ts` (override in **Settings** if needed).
 
 ## Install
 
 ```bash
 cd face-recognition-liveness-sdk-ionic-cordova
 npm install
-npm run prepare:www          # Vite → www/
+npm run prepare:www
 npx cordova platform add android
-npx cordova platform add ios
-# Plugin from config.xml / package.json:
+npx cordova platform add ios   # Mac
 npx cordova prepare
+```
+
+If `cordova run android` complains that Gradle is missing, open `platforms/android` in Android Studio once (generates the wrapper), or copy a Gradle 8.10+ wrapper into `platforms/android`, then:
+
+```bash
+cd platforms/android
+./gradlew :app:installDebug
 ```
 
 ## Run — Android
 
 ```bash
-npm run prepare:www
-npx cordova run android
-# or open the generated project:
-#   platforms/android  → Android Studio
+adb uninstall com.identixia.facefullsdk   # if Cap/RN/MAUI demo still installed
+npm run android
+# or gradlew as above
 ```
 
-## Run — iOS
-
-On a Mac:
+## Run — iOS (Mac only)
 
 ```bash
-npm run prepare:www
-npx cordova prepare ios
-# Plugin hook / manual step: SPM facesdk-ios @ 1.3.0 → IdentixiaFaceEngine
+npm run ios
 open platforms/ios/*.xcworkspace
 ```
 
-Select a **physical arm64** device and Run. Or:
-
-```bash
-npx cordova run ios --device
-```
-
-## Notes
-
-- `npm run dev` is browser UI only — Cordova plugins need `deviceready` on a device.
-- Android pulls `facesdk-bom:1.3.0` via the plugin `build-extras.gradle`.
-- iOS Face SDK is SPM-only; the plugin’s `add_facesdk_ios_spm` hook runs on platform add / build.
+Ensure SPM `facesdk-ios` **1.3.0** → **IdentixiaFaceEngine**.

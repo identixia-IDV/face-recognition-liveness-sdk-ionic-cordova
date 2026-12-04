@@ -1,11 +1,79 @@
+/* Identixia Face SDK — design tokens matching the native facesdk-ui look.
+   Brand blue, off-white canvas, flat outlined cards, green "ready" accent.
+   Light + dark follow the system setting. */
 
 :root {
-  --ix-page: #E6E9EF;
-  --ix-surface: #F7F8FA;
-  --ix-text: #141A22;
-  --ix-muted: #5A6573;
-  --ix-stroke: #C5CCD8;
-  --ix-accent: #0F766E;
+  --ix-brand: #2456EE;
+  --ix-primary: #2456EE;
+  --ix-on-primary: #FFFFFF;
+  --ix-primary-container: #DDE6FF;
+  --ix-on-primary-container: #0A2A7A;
+  --ix-secondary: #1E9E6A;
+  --ix-on-secondary: #FFFFFF;
+  --ix-secondary-container: #CFF3E2;
+  --ix-on-secondary-container: #0A3D28;
+  --ix-error: #C0362C;
+  --ix-on-error: #FFFFFF;
+  --ix-error-container: #FBE0DC;
+  --ix-on-error-container: #5A140E;
+  --ix-surface: #FAFAF7;
+  --ix-surface-lowest: #FFFFFF;
+  --ix-surface-low: #F3F3EE;
+  --ix-surface-high: #E6E6DF;
+  --ix-surface-highest: #E0E0D9;
+  --ix-on-surface: #141A22;
+  --ix-on-surface-variant: #5A6472;
+  --ix-outline: #C3C7CE;
+  --ix-outline-variant: #E2E4E2;
+
+  --ix-radius-sm: 10px;
+  --ix-radius-md: 14px;
+  --ix-radius-lg: 20px;
+  --ix-gutter: 20px;
 }
-ion-content { --background: var(--ix-page); }
-.card { background: var(--ix-surface); border: 1px solid var(--ix-stroke); border-radius: 12px; padding: 16px; margin: 12px; }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ix-brand: #A9C0FF;
+    --ix-primary: #A9C0FF;
+    --ix-on-primary: #092466;
+    --ix-primary-container: #1B3C9E;
+    --ix-on-primary-container: #DCE6FF;
+    --ix-secondary: #6FD3A6;
+    --ix-on-secondary: #06331F;
+    --ix-secondary-container: #0F5236;
+    --ix-on-secondary-container: #CFF3E2;
+    --ix-error: #FFB4A9;
+    --ix-on-error: #5A140E;
+    --ix-error-container: #7A241C;
+    --ix-on-error-container: #FBE0DC;
+    --ix-surface: #101815;
+    --ix-surface-lowest: #0B120F;
+    --ix-surface-low: #161E1A;
+    --ix-surface-high: #212B26;
+    --ix-surface-highest: #2A352F;
+    --ix-on-surface: #E6EAE8;
+    --ix-on-surface-variant: #A8B2AE;
+    --ix-outline: #3A443F;
+    --ix-outline-variant: #2A332E;
+  }
+}
+
+/* Map Ionic surfaces to our tokens. */
+:root {
+  --ion-background-color: var(--ix-surface);
+  --ion-background-color-rgb: 250, 250, 247;
+  --ion-text-color: var(--ix-on-surface);
+  --ion-toolbar-background: var(--ix-surface);
+  --ion-toolbar-color: var(--ix-on-surface);
+  --ion-tab-bar-background: var(--ix-surface-low);
+  --ion-tab-bar-color: var(--ix-on-surface-variant);
+  --ion-tab-bar-color-selected: var(--ix-primary);
+  --ion-item-background: transparent;
+}
+
+ion-content { --background: var(--ix-surface); }
+ion-toolbar { --border-width: 0 !important; --border-color: transparent; }
+
+* { box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }

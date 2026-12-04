@@ -1,5 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
-<widget id="com.identixia.facesdk.demo" version="1.3.0"
+<widget id="com.identixia.facefullsdk" version="1.3.0"
+        android-packageName="com.identixia.facefullsdk"
+        ios-CFBundleIdentifier="com.identixia.facefullsdk.app"
         xmlns="http://www.w3.org/ns/widgets"
         xmlns:cdv="http://cordova.apache.org/ns/1.0">
   <name>Face SDK Demo</name>
@@ -25,5 +27,5 @@
     </config-file>
   </platform>
 
-  <plugin name="identixia-facesdk-cordova" spec="https://github.com/identixia-IDV/facesdk-ionic-cordova.git#v1.3.0-beta.4" />
+  <plugin name="identixia-facesdk-cordova" spec="https://github.com/identixia-IDV/facesdk-ionic-cordova.git#v1.3.0-beta.7" />
 </widget>
